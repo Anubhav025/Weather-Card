@@ -1,0 +1,426 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #09122c;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 992px;
+  margin: 0 auto;
+  padding-top: 24px;
+  padding-bottom: 64px;
+  width: calc(100% - 48px);
+}
+
+.search-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 16px;
+  margin-bottom: 72px;
+}
+.search-section .search-box {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #e3e3e3;
+  border-radius: 40px;
+  height: 60px;
+}
+.search-section .search-box input {
+  width: 100%;
+  height: 100%;
+  padding: 0 64px 0 24px;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 40px;
+  font-size: 16px;
+}
+.search-section button {
+  border: none;
+  border-radius: 40px;
+  background: #e3e3e3;
+  font-size: 16px;
+  color: #222;
+  cursor: pointer;
+  height: 60px;
+}
+
+.search-icon {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  -o-object-fit: contain;
+     object-fit: contain;
+  pointer-events: none;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.weather-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 172px;
+  padding: 40px;
+  border-radius: 56px;
+  display: flex;
+  align-items: center;
+}
+.weather-card .weather-content {
+  position: relative;
+  z-index: 2;
+}
+.weather-card h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+.weather-card .weather-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.weather-card .temperature {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.weather-card .details {
+  position: relative;
+  border-left: 3px solid #ffffff;
+  padding-left: 24px;
+  font-size: 18px;
+}
+.weather-card .details p {
+  white-space: nowrap;
+}
+.weather-card .location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.weather-card .location img {
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(1);
+}
+
+.sunny {
+  background: linear-gradient(110deg, #377ef0, #56b5f2);
+  grid-column: 1/-1;
+  width: 100%;
+  max-width: 800px;
+  justify-self: center;
+  min-height: 242px;
+  padding: 56px;
+}
+.sunny h2 {
+  font-size: 30px;
+}
+.sunny .temperature {
+  font-size: 88px;
+}
+.sunny .details {
+  font-size: 20px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.sun {
+  position: absolute;
+  top: -24px;
+  right: -28px;
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f8cb53, #ffeb9d);
+  box-shadow: 0 0 0 48px rgba(255, 255, 255, 0.18), 0 0 0 96px rgba(255, 255, 255, 0.2);
+}
+
+.rainy {
+  background: linear-gradient(110deg, #445163, #899bad);
+}
+
+.cloud {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 120px;
+  height: 37px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #e6ecf3, #b9c6d5);
+  z-index: 1;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(135deg, #e6ecf3, #b9c6d5);
+}
+.cloud::before {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  left: 18px;
+  top: -24px;
+}
+.cloud::after {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  right: 1px;
+  top: -33px;
+}
+
+.rain {
+  position: absolute;
+  top: 76px;
+  right: 12px;
+  width: 210px;
+  height: 100px;
+}
+.rain span {
+  position: absolute;
+  width: 2px;
+  height: 31px;
+  background: rgba(190, 216, 235, 0.65);
+  transform: rotate(20deg);
+}
+.rain span:nth-child(1) {
+  top: 5%;
+  left: 0%;
+}
+.rain span:nth-child(2) {
+  top: 32%;
+  left: 15%;
+}
+.rain span:nth-child(3) {
+  top: 2%;
+  left: 31%;
+}
+.rain span:nth-child(4) {
+  top: 45%;
+  left: 43%;
+}
+.rain span:nth-child(5) {
+  top: 18%;
+  left: 57%;
+}
+.rain span:nth-child(6) {
+  top: 69%;
+  left: 62%;
+}
+.rain span:nth-child(7) {
+  top: 0;
+  left: 82%;
+}
+.rain span:nth-child(8) {
+  top: 56%;
+  left: 72%;
+}
+.rain span:nth-child(9) {
+  top: 35%;
+  left: 94%;
+}
+
+.night {
+  background: linear-gradient(110deg, #16234b, #2d417d);
+}
+
+.moon {
+  position: absolute;
+  top: 20px;
+  right: 14px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  box-shadow: -24px 12px 0 0 #fff2b8;
+}
+
+.stars {
+  position: absolute;
+  top: 28px;
+  right: 218px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 76px -7px 0 -0.3px #ffffff, 52px 34px 0 -0.3px #ffffff, 48px 103px 0 -0.3px #ffffff, 4px 122px 0 -0.3px #ffffff, 130px 110px 0 0.3px #ffffff, 187px 92px 0 -0.3px #ffffff;
+}
+
+@media (max-width: 991px) {
+  .search-section {
+    margin-bottom: 48px;
+  }
+  .weather-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .weather-card {
+    min-height: 262px;
+    padding: 64px;
+  }
+  .weather-card h2 {
+    font-size: 32px;
+  }
+  .weather-card .temperature {
+    font-size: 100px;
+  }
+  .weather-card .details {
+    font-size: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .sunny {
+    max-width: none;
+    min-height: 242px;
+    padding: 56px;
+  }
+  .sunny h2 {
+    font-size: 30px;
+  }
+  .sunny .temperature {
+    font-size: 88px;
+  }
+  .sunny .details {
+    font-size: 20px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .cloud {
+    width: 176px;
+    height: 55px;
+    top: 57px;
+    right: 4px;
+  }
+  .cloud::before {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    left: 26px;
+    top: -35px;
+  }
+  .cloud::after {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    right: 6px;
+    top: -48px;
+  }
+  .rain {
+    width: 320px;
+    height: 150px;
+    top: 116px;
+    right: 24px;
+  }
+  .rain span {
+    height: 45px;
+  }
+  .moon {
+    top: 22px;
+    right: 4px;
+  }
+  .stars {
+    right: 328px;
+    top: 42px;
+  }
+}
+@media (max-width: 575px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  .search-section {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .weather-grid {
+    gap: 24px;
+  }
+  .weather-card {
+    min-height: 152px;
+    padding: 24px;
+    border-radius: 40px;
+  }
+  .weather-card h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .weather-card .temperature {
+    font-size: 50px;
+  }
+  .weather-card .weather-info {
+    gap: 12px;
+  }
+  .weather-card .details {
+    font-size: 14px;
+    padding: 2px 0 2px 12px;
+  }
+  .weather-card .location {
+    gap: 8px;
+  }
+  .sun {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    top: -16px;
+    right: -8px;
+    box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.18), 0 0 0 52px rgba(255, 255, 255, 0.2);
+  }
+  .cloud {
+    width: 86px;
+    height: 27px;
+    top: 22px;
+    right: 0;
+  }
+  .cloud::before {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    top: -18px;
+    left: 12px;
+  }
+  .cloud::after {
+    width: 51px;
+    height: 51px;
+    border-radius: 50%;
+    top: -22px;
+    right: 0;
+  }
+  .rain {
+    width: 150px;
+    height: 90px;
+    top: 68px;
+    right: 12px;
+  }
+  .rain span {
+    height: 28px;
+  }
+  .moon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    top: 16px;
+    right: 6px;
+    box-shadow: -16px 8px 0 0 #fff2b8;
+  }
+  .stars {
+    top: 24px;
+    right: 155px;
+    box-shadow: 55px -7px 0 -0.3px #ffffff, 38px 31px 0 -0.3px #ffffff, 34px 92px 0 -0.3px #ffffff, 4px 110px 0 -0.3px #ffffff, 93px 98px 0 0.3px #ffffff, 133px 82px 0 -0.3px #ffffff;
+  }
+}/*# sourceMappingURL=style.css.map */
